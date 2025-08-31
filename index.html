@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DEVILS, BEAMS</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: black;
+      overflow: hidden;
+      height: 100%;
+      font-family: 'Courier New', Courier, monospace;
+      color: red;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      display: block;
+      z-index: -1;
+    }
+
+    .glitch {
+      font-size: 3rem;
+      color: red;
+      text-align: center;
+      margin-top: 20vh;
+      animation: flicker 5s infinite;
+      text-shadow: 0 0 10px red, 0 0 20px red;
+    }
+
+    .btn {
+      display: block;
+      margin: 30px auto;
+      padding: 15px 30px;
+      font-size: 1.2em;
+      color: white;
+      background-color: red;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+      box-shadow: 0 0 20px red;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 30px red;
+    }
+
+    .info-box {
+      color: white;
+      text-align: center;
+      margin-top: 20px;
+      font-size: 1em;
+    }
+
+    @keyframes flicker {
+      0%, 100% { opacity: 1; }
+      10% { opacity: 0.8; }
+      20% { opacity: 0.6; }
+      30% { opacity: 1; }
+      40% { opacity: 0.7; }
+      50% { opacity: 1; }
+      60% { opacity: 0.9; }
+      70% { opacity: 1; }
+      80% { opacity: 0.6; }
+      90% { opacity: 0.9; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="matrix"></canvas>
+
+
+
+
+
+
+made by riley294829
+
+
+
+
+  <div class="glitch">WELCOME TO DEVIL,s BEAMS</div>
+
+
+  <div class="info-box">
+    Please report bugs in the Discord server. 
+
+
+
+
+
+
+
+
+
+
+
+  <button class="btn" onclick="window.location.href='https://shorturl.at/4Q9iJ'">
+    IMMORTAL GENERATOR
+  </button>
+
+<button class="btn" onclick="window.location.href='https://discord.gg/zzt7SCh2Gz'">
+    JOIN OUR DISCORD
+
+
+  
+  </button>
+  <a href="https://rbx-hyperlink.vercel.app/" target="_blank">
+    <button class="btn">AUTO HAR </button>
+  </a>
+
+  
+</button>
+
+
+
+
+
+
+
+
+  <script>
+    // Matrix-style falling red numbers
+    const canvas = document.getElementById("matrix");
+    const ctx = canvas.getContext("2d");
+
+    let fontSize = 16;
+    let letters = "0123456789";
+    let columns;
+    let drops = [];
+
+    function initMatrix() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      columns = Math.floor(canvas.width / fontSize);
+      drops = [];
+
+      for (let x = 0; x < columns; x++) {
+        drops[x] = Math.random() * canvas.height / fontSize;
+      }
+    }
+
+    function drawMatrix() {
+      ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = "#ff0000";
+      ctx.font = fontSize + "px monospace";
+
+      for (let i = 0; i < drops.length; i++) {
+        const text = letters.charAt(Math.floor(Math.random() * letters.length));
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+          drops[i] = 0;
+        }
+
+        drops[i]++;
+      }
+    }
+
+
+
+<script>
+  const canvas = document.getElementById("matrix");
+  const ctx = canvas.getContext("2d");
+
+  const letters = "0123456789";
+  const fontSize = 16;
+  let columns;
+  let drops;
+
+  function init() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    columns = Math.floor(canvas.width / fontSize);
+    drops = [];
+
+    for (let i = 0; i < columns; i++) {
+      drops[i] = Math.random() * canvas.height / fontSize;
+    }
+  }
+
+
+
+
+
+
+
+    initMatrix();
+    setInterval(drawMatrix, 35);
+
+    window.addEventListener("resize", () => {
+      initMatrix();
+    });
+  </script>
+</body>
+</html>
